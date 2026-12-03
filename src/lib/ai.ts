@@ -8,7 +8,7 @@ type Part = { text: string } | { inline_data: { mime_type: string; data: string 
 /** Calls Gemini asking for JSON, then validates it against the zod schema. Model output is never trusted unvalidated. */
 export async function generate<T extends z.ZodType>(schema: T, system: string, parts: Part[]): Promise<z.infer<T>> {
   if (!aiConfigured()) throw new Error("AI is not configured: set GEMINI_API_KEY on the server.");
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: "POST",
     headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
