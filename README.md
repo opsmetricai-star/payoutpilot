@@ -41,7 +41,7 @@ Without Supabase variables the marketing site works and the workspace says it is
 | Growth | $57 | 10 | 500 | 3 | 250 |
 | Scale | $97 | 50 | 5,000 | 20 | 1,000 |
 
-The three supplied links map to Starter $47, Growth $57 and Scale $97 (confirmed by the owner). **Confirm before launch:** the plan limits are proposed defaults. Limits live in `src/lib/plans.ts` and in `plan_limits` in the migration; change both.
+The three supplied links map to Starter $47, Growth $57 and Scale $97, and the plan limits above are agreed (both confirmed by the owner). Limits live in `src/lib/plans.ts` and in `plan_limits` in the migration; change both.
 
 The bundled links are Stripe **test mode**. A redirect back from Stripe never activates a plan. Add a webhook to `<site>/api/stripe/webhook` with the events `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `invoice.paid`, `invoice.payment_failed` and `customer.subscription.deleted`, then set `STRIPE_WEBHOOK_SECRET`. Platform admins can also activate a plan manually at `/admin`.
 

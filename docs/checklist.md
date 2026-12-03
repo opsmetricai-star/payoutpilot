@@ -36,5 +36,4 @@ Reference for structure and visual language: tipalti.com. Brand, logo, artwork a
 ## Needed from the owner
 
 - [ ] Supabase URL and keys, Gemini key, Stripe webhook secret, domain
-- [ ] Confirm plan limits (price-to-link order is confirmed)
 - [ ] Legal review
